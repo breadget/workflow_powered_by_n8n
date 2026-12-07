@@ -34,7 +34,7 @@ const localBindingConfig = {
     : [],
 };
 
-export default defineConfig(async () => {
+export default defineConfig(async ({ command }) => {
   // Keep Wrangler and Miniflare state project-local. These are non-secret tool
   // settings; application environment belongs in ignored `.env*` files.
   process.env.WRANGLER_WRITE_LOGS ??= 'false';
@@ -54,7 +54,19 @@ export default defineConfig(async () => {
       sites(),
       cloudflare({
         viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] },
-        config: localBindingConfig,
+        config: {
+          ...localBindingConfig,
+          ...(command === 'serve' && process.env.INSPECTION_TOKEN
+            ? {
+                vars: {
+                  INSPECTION_SERVICE_URL:
+                    process.env.INSPECTION_SERVICE_URL ??
+                    'http://127.0.0.1:8040',
+                  INSPECTION_TOKEN: process.env.INSPECTION_TOKEN,
+                },
+              }
+            : {}),
+        },
       }),
     ],
   };

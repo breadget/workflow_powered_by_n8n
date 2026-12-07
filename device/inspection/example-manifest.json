@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "recordId": "sample-20261024-001",
+  "sampleId": "SIMULATED-001",
+  "deviceId": "pi-lab-01",
+  "capturedAt": "2026-10-24T09:00:00+09:00",
+  "simulated": true,
+  "result": "review",
+  "algorithm": {
+    "name": "template-no-detector",
+    "version": "0.0.0"
+  },
+  "parameters": {
+    "detectorConnected": false,
+    "source": "local-manifest-template"
+  },
+  "defects": [],
+  "images": [
+    { "direction": "front", "file": "images/front.png" },
+    { "direction": "right", "file": "images/right.png" },
+    { "direction": "back", "file": "images/back.png" },
+    { "direction": "left", "file": "images/left.png" }
+  ],
+  "notes": "本文件仅为模板，需提供四张本地图片。当前未连接相机、ESP32 或划痕检测算法。"
+}

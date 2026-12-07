@@ -1,8 +1,31 @@
-# Urtoris
+# 大挑 · 光学划痕检测工作台
 
-> **来源与贡献：** 本分支由 [@breadget](https://github.com/breadget) 导入和维护，包含协作或第三方成果；历史作者与许可见 [ATTRIBUTION.md](ATTRIBUTION.md)。新的提交记录表示导入与维护，不代表全部代码为个人独立原创。
+基于 Urtoris 的二次开发，用于树莓派光学检测机台。工作台集中查看机台状态、四向照明原图和融合候选，支持人工复核与报告导出。Urtoris 的工作流编排可从 `/workflows` 进入。
 
-### 用自然语言搭建 AI 工作流，在画布上编辑，让执行过程可追踪。
+原协作项目的贡献者、源码快照和第三方许可见 [来源与贡献说明](ATTRIBUTION.md)。
+
+## 启动检测工作台
+
+使用 Node.js 22.13 或更新版本。
+
+```sh
+git clone https://github.com/breadget/workflow_powered_by_n8n.git
+cd workflow_powered_by_n8n
+npm ci
+npm run dev:inspection
+```
+
+打开 [本地工作台](http://127.0.0.1:3000/)，点击「创建演示记录」。可以切换融合图与前、右、后、左四向原图，定位划痕候选，保存复核结论并下载 Markdown 报告。合成演示在列表和报告中均有标记。人工复核与设备结果分别归档在 `work/inspection/records/`。
+
+## 树莓派与 n8n 对接
+
+本地接收服务默认使用回环地址的 `8040` 端口，令牌保存在 `work/inspection/.local-token`。设备通过 `POST /v1/heartbeats` 上报相机、灯控、舱门和托盘状态，通过 `POST /v1/records` 提交 V1 四向原图或 V2 融合证据。字段见 [共享协议](lib/inspection/protocol.ts) 和 [设备清单样例](device/inspection/example-manifest.json)。[Python 上传器](device/inspection/client.py) 支持离线入队和恢复连接后的补传。
+
+演示流程已在本地验证。接通树莓派 SSH 后，需核对机台输出的真实状态字段、图像和检测记录。采图与灯光互锁由机台本地处理。
+
+可用 `INSPECTION_WEB_PORT` 和 `INSPECTION_PORT` 调整本地端口。配置 `INSPECTION_N8N_WEBHOOK_URL` 和 `INSPECTION_N8N_TOKEN` 后，接收服务可在归档后向本地 n8n 发送结构化事件。
+
+## Urtoris 工作流平台
 
 Urtoris 是一个可自部署的 **AI 工作流编排与执行工作台**：用辅助 Agent 生成或修改流程，在可视化画布上调整节点与分支，保存版本，并通过 n8n 对接实际执行。
 
@@ -10,7 +33,7 @@ Urtoris 是一个可自部署的 **AI 工作流编排与执行工作台**：用�
 
 **自然语言编排 · 节点画布 · 多模型接入 · 版本回滚 · n8n JSON 导出 · 运行追踪**
 
-[核心特点](#核心特点) · [一个例子](#一个例子客服请求分流) · [快速开始](#快速开始) · [当前进度](#当前进度与边界) · [分支导航](#分支导航) · [项目文档](#项目文档)
+[核心特点](#核心特点) · [一个例子](#一个例子客服请求分流) · [启动工作流平台](#启动工作流平台) · [当前进度](#当前进度与边界) · [分支导航](#分支导航) · [项目文档](#项目文档)
 
 > 当前为持续开发中的原型。画布编辑、AI 辅助编排、编译预览和版本快照已实现；n8n 自动导入与部署仍未开放，真实执行需要单独配置运行绑定。
 
@@ -60,26 +83,26 @@ flowchart LR
 
 | 分支 | 内容 |
 | --- | --- |
-| [`main`](https://github.com/breadget/jiaojiao-luo/tree/main) | Urtoris 主分支与项目总览 |
-| [`codex/agent-behavior-constraints`](https://github.com/breadget/jiaojiao-luo/tree/codex/agent-behavior-constraints) | Agent 行为约束相关开发 |
-| [`codex/graph-runtime-canary`](https://github.com/breadget/jiaojiao-luo/tree/codex/graph-runtime-canary) | Graph 运行与 canary 验证 |
-| [`codex/local-sqlite`](https://github.com/breadget/jiaojiao-luo/tree/codex/local-sqlite) | 本地 SQLite 相关开发 |
-| [`codex/publish-ai-workspace`](https://github.com/breadget/jiaojiao-luo/tree/codex/publish-ai-workspace) | AI 工作台发布相关开发 |
-| [`codex/python-agent-deploy`](https://github.com/breadget/jiaojiao-luo/tree/codex/python-agent-deploy) | Python Agent 与部署相关开发 |
-| [`codex/toolchain-w4-ssrf-fix`](https://github.com/breadget/jiaojiao-luo/tree/codex/toolchain-w4-ssrf-fix) | 工具链 W4 SSRF 修复 |
-| [`codex/urtoris-ios`](https://github.com/breadget/jiaojiao-luo/tree/codex/urtoris-ios) | Urtoris iOS 客户端相关开发 |
-| [`openbot`](https://github.com/breadget/jiaojiao-luo/tree/openbot) | OpenBot 上游项目快照，保留其 MIT 许可 |
-| [`toolchain`](https://github.com/breadget/jiaojiao-luo/tree/toolchain) | 工作流工具链 |
+| [`main`](https://github.com/breadget/workflow_powered_by_n8n/tree/main) | 大挑检测工作台与 Urtoris 工作流入口 |
+| [`codex/agent-behavior-constraints`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/agent-behavior-constraints) | Agent 行为约束相关开发 |
+| [`codex/graph-runtime-canary`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/graph-runtime-canary) | Graph 运行与 canary 验证 |
+| [`codex/local-sqlite`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/local-sqlite) | 本地 SQLite 相关开发 |
+| [`codex/publish-ai-workspace`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/publish-ai-workspace) | AI 工作台发布相关开发 |
+| [`codex/python-agent-deploy`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/python-agent-deploy) | Python Agent 与部署相关开发 |
+| [`codex/toolchain-w4-ssrf-fix`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/toolchain-w4-ssrf-fix) | 工具链 W4 SSRF 修复 |
+| [`codex/urtoris-ios`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/urtoris-ios) | Urtoris iOS 客户端相关开发 |
+| [`openbot`](https://github.com/breadget/workflow_powered_by_n8n/tree/openbot) | OpenBot 上游项目快照，保留其 MIT 许可 |
+| [`toolchain`](https://github.com/breadget/workflow_powered_by_n8n/tree/toolchain) | 工作流工具链 |
 
-## 快速开始
+## 启动工作流平台
 
 需要 **Node.js ≥ 22.13.0** 和 npm。本地使用 D1 模拟数据库；体验画布与编排不需要先部署 n8n。
 
 ### 1. 下载并安装
 
 ```bash
-git clone https://github.com/breadget/jiaojiao-luo.git
-cd jiaojiao-luo
+git clone https://github.com/breadget/workflow_powered_by_n8n.git
+cd workflow_powered_by_n8n
 npm ci
 ```
 
@@ -102,7 +125,7 @@ npm run dev
 打开 [http://localhost:3000](http://localhost:3000)：
 
 - **创建工作流端**：进入 `/studio`，拖拽编排，或打开辅助 Agent 生成流程。
-- **使用工作流端**：从首页进入，选择已发布工作流，与 Agent 对话并查看运行结果。
+- **使用工作流端**：打开 `/workflows`，选择已发布工作流，与 Agent 对话并查看运行结果。
 
 本机访问默认支持管理操作，无需额外粘贴管理员令牌。辅助 Agent 调用在线模型时，需要填入自己的模型 API Key；在运行站点的同一台机器上使用免 Key 的 Ollama 服务时可留空。
 

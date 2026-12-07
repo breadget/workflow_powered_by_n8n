@@ -2576,7 +2576,7 @@ function StudioSurface() {
     <main className="studio-shell">
       <header className="studio-topbar" inert={creatorAgentOpen}>
         <div className="studio-brand-zone">
-          <Link className="studio-back" href="/" aria-label="返回双端入口">
+          <Link className="studio-back" href="/workflows" aria-label="返回工作流入口">
             <ArrowLeft />
           </Link>
           <span className="studio-brand-mark" aria-hidden="true">

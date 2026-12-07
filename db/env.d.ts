@@ -1,6 +1,8 @@
 declare namespace Cloudflare {
   interface Env {
     DB: D1Database;
+    INSPECTION_SERVICE_URL?: string;
+    INSPECTION_TOKEN?: string;
     URTORIS_API_TOKEN?: string;
     /** n8n 根地址，例如 http://127.0.0.1:5678 —— 用于把相对 webhook 路径补全。 */
     N8N_BASE_URL?: string;
