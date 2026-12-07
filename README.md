@@ -1,4 +1,4 @@
-# 大挑 · 光学划痕检测工作台
+# 光学划痕检测工作台
 
 基于 Urtoris 的二次开发，用于树莓派光学检测机台。工作台集中查看机台状态、四向照明原图和融合候选，支持人工复核与报告导出。Urtoris 的工作流编排可从 `/workflows` 进入。
 
@@ -83,7 +83,7 @@ flowchart LR
 
 | 分支 | 内容 |
 | --- | --- |
-| [`main`](https://github.com/breadget/workflow_powered_by_n8n/tree/main) | 大挑检测工作台与 Urtoris 工作流入口 |
+| [`main`](https://github.com/breadget/workflow_powered_by_n8n/tree/main) | 光学检测工作台与 Urtoris 工作流入口 |
 | [`codex/agent-behavior-constraints`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/agent-behavior-constraints) | Agent 行为约束相关开发 |
 | [`codex/graph-runtime-canary`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/graph-runtime-canary) | Graph 运行与 canary 验证 |
 | [`codex/local-sqlite`](https://github.com/breadget/workflow_powered_by_n8n/tree/codex/local-sqlite) | 本地 SQLite 相关开发 |

@@ -84,12 +84,6 @@
   border-radius: 9px;
 }
 
-.brandDivider {
-  width: 1px;
-  height: 14px;
-  background: #baccc3;
-}
-
 .navbar nav a {
   min-height: 44px;
   padding: 0 10px;

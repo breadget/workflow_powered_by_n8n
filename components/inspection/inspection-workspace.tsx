@@ -705,8 +705,6 @@ export function InspectionWorkspace() {
             <span className={styles.brandIcon}>
               <ScanLine size={22} aria-hidden="true" />
             </span>
-            大挑
-            <span className={styles.brandDivider} />
             光学检测
           </Link>
           <nav aria-label="工作台导航">
